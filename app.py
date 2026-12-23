@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -22,8 +23,16 @@ def load_json(path: Path) -> dict | None:
 
 
 def run_cli(args: list[str]) -> tuple[int, str]:
+    node_bin = shutil.which("node")
+    if not node_bin:
+        return (
+            127,
+            "Node.js runtime is not installed in this cloud environment. "
+            "Showing pre-generated verified results from reports/latest/. "
+            "Run locally with `python -m streamlit run app.py` to execute live CLI runs.",
+        )
     proc = subprocess.run(
-        ["node", "--enable-source-maps", "dist/cli/index.js", *args],
+        [node_bin, "--enable-source-maps", "dist/cli/index.js", *args],
         cwd=ROOT,
         capture_output=True,
         text=True,
