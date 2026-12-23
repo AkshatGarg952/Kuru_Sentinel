@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+runs/
+reports/generated/
+fixtures/recorded/*.ndjson
+!fixtures/recorded/README.md

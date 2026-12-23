@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "source": "synthetic-local-benchmark",
+  "nodeVersion": "v22.22.0",
+  "platform": "win32-x64",
+  "warmupUpdates": 5000,
+  "measuredUpdates": 50000,
+  "framesPerSec": 40998,
+  "totalWallMs": 1219.57,
+  "decodeLatencyNs": {
+    "count": 50000,
+    "p50": "6100",
+    "p95": "14000",
+    "p99": "31900",
+    "min": "3700",
+    "max": "11762600"
+  },
+  "applyLatencyNs": {
+    "count": 50000,
+    "p50": "9400",
+    "p95": "21700",
+    "p99": "47300",
+    "min": "5800",
+    "max": "46339500"
+  },
+  "rssBytes": 143642624,
+  "heapUsedBytes": 52532672,
+  "note": "Client-side local synthetic decode+apply throughput only. Does NOT measure Kuru server or network latency."
+}

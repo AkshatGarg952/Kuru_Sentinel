@@ -1,0 +1,37 @@
+{
+  "name": "kuru-sentinel",
+  "version": "0.1.0",
+  "description": "Read-only, client-side protocol conformance and recovery harness for Kuru Exchange Gateway market-data API (KXMD)",
+  "type": "module",
+  "bin": {
+    "sentinel": "./dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:property": "vitest run tests/property",
+    "test:integration": "vitest run tests/integration",
+    "sentinel": "node --enable-source-maps dist/cli/index.js",
+    "suite": "node --enable-source-maps dist/cli/index.js suite --fixtures fixtures/synthetic --out reports/latest",
+    "report": "node --enable-source-maps dist/cli/index.js report --run reports/latest --format html",
+    "benchmark": "node --enable-source-maps dist/cli/index.js benchmark --updates 50000 --warmup 5000",
+    "verify": "npm run typecheck && npm run build && npm test && npm run suite && npm run report"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  },
+  "license": "MIT"
+}

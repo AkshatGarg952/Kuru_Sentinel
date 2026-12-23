@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run unit, property, integration, and mutation tests
+        run: npm test
+
+      - name: Run full conformance suite & render HTML report
+        run: |
+          node --enable-source-maps dist/cli/index.js suite --seed 42 --out reports/latest
+          node --enable-source-maps dist/cli/index.js report --run reports/latest --format html
+
+      - name: Upload conformance report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuru-sentinel-report
+          path: reports/latest/
